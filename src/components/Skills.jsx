@@ -6,6 +6,7 @@ const skillGroups = [
     title: 'Front-End',
     skills: [
       'HTML', 'CSS', 'SASS', 'JavaScript', 'TypeScript', 'EJS', 'ReactJS',
+      'Next.js', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Zod',
       'React Native', 'Redux', 'JQuery', 'Axios', 'Socket.io-Client',
       'Sweetalert2', 'Sonner', 'Animejs', 'React-Router-Dom', 'Swiper',
       'Motion-framer', 'Typed.js', 'Three.js', 'TUI Editor', 'TVie',
@@ -23,9 +24,11 @@ const skillGroups = [
   {
     title: 'Cloud & Product',
     skills: [
-      'AWS Lambda', 'API Gateway', 'SST', 'Vercel', 'Cloudflare', 'Firebase', 'Capacitor',
+      'AWS Lambda', 'API Gateway', 'SST', 'Vercel', 'Cloudflare', 'Firebase', 'Google Cloud', 'Capacitor',
+      'App Store Connect / TestFlight', 'Google Play Console',
       'Eximbay Payments', 'OneSignal Push', 'Google Analytics 4',
-      'Google Search Console', 'i18n (7 languages)', 'OAuth (Google/Apple/LINE)',
+      'Google Search Console', 'i18n (7 languages, RTL)', 'OAuth (Google/Apple/LINE)',
+      'Telegram Bot API', 'Google Apps Script', 'WordPress (Polylang)',
     ],
   },
   {
@@ -34,7 +37,12 @@ const skillGroups = [
       'PyTorch', 'OpenCV', 'NumPy', 'Pandas', 'Matplotlib', 'Scikit-learn',
       'Hugging Face', 'Sentence-Transformers', 'PEFT (LoRA)', 'LLaMA / TinyLlama',
       'Tokenizers', 'Qdrant', 'RAG', 'Google Colab', 'Kaggle', 'MobileNet',
+      'Claude API (moderation, translation)',
     ],
+  },
+  {
+    title: 'Quality',
+    skills: ['Test-Driven Development', 'Vitest', 'Playwright (E2E)', 'Mocked API layers', 'Type checking (tsc)', 'WCAG accessibility'],
   },
   {
     title: 'Patterns',
@@ -42,7 +50,7 @@ const skillGroups = [
   },
   {
     title: 'DevOps',
-    skills: ['Linux (Ubuntu)', 'Nginx', 'DNS', 'Firewall', 'Docker', 'PM2', 'GitHub Actions', 'GitHub Pages', 'Render'],
+    skills: ['Linux (Ubuntu)', 'Nginx', 'DNS', 'Firewall', 'Docker', 'PM2', 'GitHub Actions', 'GitHub Pages', 'Render', 'pnpm Monorepo', 'DB Migrations (Drizzle Kit)'],
   },
   {
     title: 'Tools',

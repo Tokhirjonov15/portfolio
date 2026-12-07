@@ -1,8 +1,32 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useLang } from '../i18n'
+
+const content = {
+  en: {
+    label: 'Contact',
+    title: 'Available for full-time opportunities',
+    cv: 'Download CV (PDF)',
+    pdf: 'Portfolio (PDF)',
+    visa: 'E-7 특정활동 Visa · Seoul, South Korea',
+    github: 'My Github Account',
+    copied: 'Copied!',
+  },
+  ko: {
+    label: '연락처',
+    title: '정규직 채용 기회를 찾고 있습니다',
+    cv: '이력서 다운로드 (PDF)',
+    pdf: '포트폴리오 (PDF)',
+    visa: 'E-7 특정활동 비자 · 대한민국 서울',
+    github: 'GitHub 계정',
+    copied: '복사되었습니다!',
+  },
+}
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
+  const { t } = useLang()
+  const c = t(content)
 
   useEffect(() => {
     if (!copied) return undefined
@@ -29,22 +53,22 @@ export default function Contact() {
       transition={{ duration: 0.6, ease: 'easeOut' }}
       viewport={{ once: true, amount: 0.3 }}
     >
-      <p className="section-label">Contact</p>
-      <h2 className="section-title">Available for full-time opportunities</h2>
+      <p className="section-label">{c.label}</p>
+      <h2 className="section-title">{c.title}</h2>
       <p className="mt-5 flex flex-wrap justify-center gap-4">
         <a
           href={`${import.meta.env.BASE_URL}Alex-Tokhirjonov-Resume.pdf`}
           download
           className="text-sm text-[var(--color-accent)] underline underline-offset-4"
         >
-          Download CV (PDF)
+          {c.cv}
         </a>
         <a
           href={`${import.meta.env.BASE_URL}Alex-Tokhirjonov-Portfolio.pdf`}
           download
           className="text-sm text-[var(--color-accent)] underline underline-offset-4"
         >
-          Portfolio (PDF)
+          {c.pdf}
         </a>
       </p>
 
@@ -62,7 +86,7 @@ export default function Contact() {
         </a>
 
         <span className="mono-heading rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-xs tracking-[0.18em] text-white/78 uppercase">
-          D-10 Job Seeker Visa · Seoul, South Korea
+          {c.visa}
         </span>
 
         <a
@@ -71,7 +95,7 @@ export default function Contact() {
           rel="noreferrer"
           className="project-link mono-heading inline-flex items-center rounded-full border border-[rgba(214,69,112,0.4)] bg-[rgba(214,69,112,0.1)] px-4 py-3 text-sm tracking-[0.18em] text-[var(--color-accent)] uppercase transition-all duration-300 hover:border-[var(--color-accent)] hover:text-white"
         >
-          My Github Account
+          {c.github}
         </a>
 
         <AnimatePresence>
@@ -83,7 +107,7 @@ export default function Contact() {
               transition={{ duration: 0.25, ease: 'easeOut' }}
               className="absolute right-5 top-5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-strong)] px-3 py-2 text-xs text-[var(--color-accent)]"
             >
-              Copied!
+              {c.copied}
             </motion.div>
           )}
         </AnimatePresence>

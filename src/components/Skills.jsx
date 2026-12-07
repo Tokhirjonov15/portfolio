@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n'
 
 const skillGroups = [
   {
-    title: 'Front-End',
+    title: { en: 'Front-End', ko: '프론트엔드' },
     skills: [
       'HTML', 'CSS', 'SASS', 'JavaScript', 'TypeScript', 'EJS', 'ReactJS',
       'Next.js', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Zod',
@@ -13,50 +14,63 @@ const skillGroups = [
     ],
   },
   {
-    title: 'Back-End',
+    title: { en: 'Back-End', ko: '백엔드' },
     skills: [
       'NodeJS', 'ExpressJS', 'NestJS', 'tRPC', 'Python', 'FastAPI', 'MongoDB',
-      'Mongoose', 'PostgreSQL', 'Drizzle ORM', 'Prisma', 'MySQL', 'Supabase',
+      'Mongoose', 'PostgreSQL', 'Drizzle ORM', 'Prisma', 'MySQL', 'SQL Server', 'Supabase',
       'Express-Session', 'JWT', 'Bcryptjs', 'Multer',
       'Socket.io', 'Cookie Parser', 'Dotenv', 'Form-Data',
     ],
   },
   {
-    title: 'Cloud & Product',
+    title: { en: 'Cloud & Product', ko: '클라우드 & 프로덕트' },
     skills: [
-      'AWS Lambda', 'API Gateway', 'SST', 'Vercel', 'Cloudflare', 'Firebase', 'Google Cloud', 'Capacitor',
+      'AWS Lambda', 'API Gateway', 'SST', 'Vercel', 'Cloudflare Workers + D1', 'Firebase (Firestore, Auth, Storage)', 'Google Cloud', 'Capacitor',
       'App Store Connect / TestFlight', 'Google Play Console',
       'Eximbay Payments', 'OneSignal Push', 'Google Analytics 4',
-      'Google Search Console', 'i18n (7 languages, RTL)', 'OAuth (Google/Apple/LINE)',
+      'Google Search Console', 'i18n (multi-language, RTL)', 'OAuth (Google/Apple/LINE)',
       'Telegram Bot API', 'Google Apps Script', 'WordPress (Polylang)',
     ],
   },
   {
-    title: 'AI / ML',
+    title: { en: 'AI / ML', ko: 'AI / ML' },
     skills: [
       'PyTorch', 'OpenCV', 'NumPy', 'Pandas', 'Matplotlib', 'Scikit-learn',
       'Hugging Face', 'Sentence-Transformers', 'PEFT (LoRA)', 'LLaMA / TinyLlama',
       'Tokenizers', 'Qdrant', 'RAG', 'Google Colab', 'Kaggle', 'MobileNet',
-      'Claude API (moderation, translation)',
+      'Claude API (moderation, translation)', 'OpenAI API (File Search / RAG)',
     ],
   },
   {
-    title: 'Quality',
+    title: { en: 'Quality', ko: '품질' },
     skills: ['Test-Driven Development', 'Vitest', 'Playwright (E2E)', 'Mocked API layers', 'Type checking (tsc)', 'WCAG accessibility'],
   },
   {
-    title: 'Patterns',
+    title: { en: 'Patterns', ko: '패턴' },
     skills: ['MVC', 'Middleware', 'Dependency Injection', 'Decorators'],
   },
   {
-    title: 'DevOps',
-    skills: ['Linux (Ubuntu)', 'Nginx', 'DNS', 'Firewall', 'Docker', 'PM2', 'GitHub Actions', 'GitHub Pages', 'Render', 'pnpm Monorepo', 'DB Migrations (Drizzle Kit)'],
+    title: { en: 'DevOps', ko: 'DevOps' },
+    skills: ['Linux (Ubuntu)', 'Nginx', 'DNS', 'Firewall', 'Docker', 'PM2', 'GitHub Actions', 'GitHub Pages', 'Render', 'pnpm Monorepo', 'DB Migrations (Drizzle Kit)', 'PowerShell / Windows automation'],
   },
   {
-    title: 'Tools',
+    title: { en: 'Tools', ko: '도구' },
     skills: ['VSCode', 'Postman', 'Yarn', 'NVM', 'NPM', 'Z Shell', 'FileZilla', 'GitHub', 'MongoDB Compass', 'Figma'],
   },
 ]
+
+const content = {
+  en: {
+    label: 'Skills',
+    title: 'Stack breadth, production discipline.',
+    copy: 'A working toolkit shaped by full-stack and mobile delivery, applied AI, and the realities of operating software after launch.',
+  },
+  ko: {
+    label: '기술',
+    title: '넓은 스택, 운영의 규율.',
+    copy: '풀스택·모바일 개발, 실전 AI, 그리고 출시 이후 소프트웨어를 운영하며 다듬어진 실무 도구들입니다.',
+  },
+}
 
 const sectionMotion = {
   initial: { opacity: 0, y: 40 },
@@ -108,20 +122,22 @@ function SkillCard({ title, skills }) {
 }
 
 export default function Skills() {
+  const { t } = useLang()
+  const c = t(content)
+
   return (
     <motion.section id="skills" className="section-shell" {...sectionMotion}>
-      <p className="section-label">Skills</p>
+      <p className="section-label">{c.label}</p>
       <div className="mb-12 max-w-3xl">
-        <h2 className="section-title">Stack breadth, production discipline.</h2>
+        <h2 className="section-title">{c.title}</h2>
         <p className="section-copy mt-6">
-          A working toolkit shaped by full-stack delivery, applied AI, and the
-          realities of operating software after launch.
+          {c.copy}
         </p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {skillGroups.map((group) => (
-          <SkillCard key={group.title} title={group.title} skills={group.skills} />
+          <SkillCard key={group.title.en} title={t(group.title)} skills={group.skills} />
         ))}
       </div>
     </motion.section>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -15,9 +15,9 @@
   --color-muted: rgba(234, 229, 220, 0.62);
   --color-border: rgba(234, 229, 220, 0.14);
   --shadow-glow: none;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-heading: 'Space Mono', monospace; /* kicker/label 전용 */
-  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-display: 'Fraunces', 'Noto Serif KR', Georgia, serif;
+  --font-heading: 'Space Mono', 'Noto Sans KR', monospace; /* kicker/label 전용 */
+  --font-body: 'Inter', 'Noto Sans KR', -apple-system, sans-serif;
   background: var(--color-bg);
   color: var(--color-text);
   color-scheme: dark;
@@ -241,4 +241,9 @@ body {
     font-size: 0.96rem;
     line-height: 1.75;
   }
+}
+
+/* 한국어: 단어 단위 줄바꿈 + 대문자 변환/넓은 자간이 없는 한글에 맞춘 자간 */
+:lang(ko) body {
+  word-break: keep-all;
 }

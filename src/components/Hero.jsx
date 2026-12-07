@@ -1,8 +1,32 @@
 import { motion } from 'framer-motion'
 import profilePhoto from '../../uploads/profphoto.jpg'
+import { useLang } from '../i18n'
 
 // 인쇄물(CV/포트폴리오 PDF) 표지의 화면 버전 — 캔버스 파티클과 타이프라이터 대신
 // 세리프 표제 + 잉크 괘선 + 진홍 키커. 배경은 은은한 잉크 그라데이션 하나뿐.
+
+const content = {
+  en: {
+    kicker: 'Mobile · Full Stack & DevOps Engineer · Seoul',
+    name: ['Saidbek', '(Alex)'],
+    alt: 'Portrait of Saidbek (Alex)',
+    intro:
+      'I build products end to end — web, mobile apps on the App Store and Google Play — then run them in production. Currently operating a medical-tourism platform in Seoul: multiple languages, real payments, real patients.',
+    cv: 'Download CV',
+    pdf: 'Portfolio PDF',
+    scroll: 'Scroll',
+  },
+  ko: {
+    kicker: '모바일 · 풀스택 & DevOps 엔지니어 · 서울',
+    name: ['사이드벡', '(알렉스)'],
+    alt: '사이드벡(알렉스) 프로필 사진',
+    intro:
+      '웹부터 App Store·Google Play에 출시한 모바일 앱까지 제품을 처음부터 끝까지 만들고, 운영 환경에서 직접 운영합니다. 현재 서울에서 다국어, 실제 결제, 실제 환자를 다루는 의료관광 플랫폼을 운영하고 있습니다.',
+    cv: '이력서 다운로드',
+    pdf: '포트폴리오 PDF',
+    scroll: '스크롤',
+  },
+}
 
 const reveal = {
   hidden: { opacity: 0, y: 28 },
@@ -14,6 +38,9 @@ const reveal = {
 }
 
 export default function Hero() {
+  const { t } = useLang()
+  const c = t(content)
+
   return (
     <section id="hero" className="relative flex min-h-screen items-center justify-center overflow-hidden">
       <div className="section-shell flex min-h-screen items-center pt-24 before:hidden after:hidden">
@@ -28,7 +55,7 @@ export default function Hero() {
             <div className="glass-panel overflow-hidden rounded-[28px] p-2.5">
               <img
                 src={profilePhoto}
-                alt="Alex portrait"
+                alt={c.alt}
                 className="h-[320px] w-[260px] rounded-[22px] object-cover sm:h-[380px] sm:w-[300px]"
               />
             </div>
@@ -42,7 +69,7 @@ export default function Hero() {
               animate="visible"
               className="mono-heading text-[0.72rem] uppercase tracking-[0.34em] text-[var(--color-accent)]"
             >
-              Full Stack &amp; DevOps Engineer · Seoul
+              {c.kicker}
             </motion.p>
 
             <motion.h1
@@ -52,9 +79,9 @@ export default function Hero() {
               animate="visible"
               className="display-heading mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl"
             >
-              Alex
+              {c.name[0]}
               <br />
-              Tokhirjonov
+              {c.name[1]}
             </motion.h1>
 
             {/* 인쇄물 표지의 잉크 괘선 */}
@@ -73,8 +100,7 @@ export default function Hero() {
               animate="visible"
               className="mx-auto mt-8 max-w-2xl text-base leading-8 text-[var(--color-muted)] md:mx-0"
             >
-              I build products end to end — then run them in production. Currently operating a
-              medical-tourism platform in Seoul: 7 languages, real payments, real patients.
+              {c.intro}
             </motion.p>
 
             <motion.div
@@ -89,14 +115,14 @@ export default function Hero() {
                 download
                 className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[#13161b] transition hover:opacity-85"
               >
-                Download CV
+                {c.cv}
               </a>
               <a
                 href={`${import.meta.env.BASE_URL}Alex-Tokhirjonov-Portfolio.pdf`}
                 download
                 className="rounded-full border border-[var(--color-border)] px-6 py-3 text-sm font-semibold text-[var(--color-text)] transition hover:border-[var(--color-accent)]"
               >
-                Portfolio PDF
+                {c.pdf}
               </a>
             </motion.div>
           </div>
@@ -111,7 +137,7 @@ export default function Hero() {
           onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
           className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.68rem] uppercase tracking-[0.28em] text-[var(--color-muted)] md:flex"
         >
-          Scroll
+          {c.scroll}
           <span className="scroll-chevron" />
         </motion.button>
       </div>

@@ -1,24 +1,45 @@
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n'
 import qrIos from '../assets/qr/seoulgijibae-ios.svg'
 import qrAndroid from '../assets/qr/seoulgijibae-android.svg'
+import clinicBoard from '../assets/projects/clinic-flow-board.png'
 
-// 대표 프로젝트(Seoul Gijibae)는 넓은 카드 — 한 일 · 스택 · 앱 다운로드 QR(iOS/Android).
+// 대표 프로젝트는 넓은 카드 — Seoul Gijibae(앱 QR 포함)와 병원 운영 플랫폼(스크린샷 포함).
 // QR 은 스토어 주소로 미리 만든 정적 SVG (src/assets/qr) — 외부 QR 서비스·런타임 라이브러리 없음.
-const featured = {
-  name: 'Seoul Gijibae',
+
+const ui = {
+  en: {
+    label: 'Projects',
+    title: 'Selected production work.',
+    copy: 'Products delivered and launched for real-world use — on the web, in the app stores and inside a working clinic.',
+    built: 'What I built',
+    stack: 'Stack',
+    getApp: 'Get the app',
+    scanHint: 'Scan with your phone camera, or tap to open the store.',
+    storeAria: (label, platform) => `Download Seoul Gijibae on ${label} (${platform})`,
+    qrAlt: (label) => `QR code: Seoul Gijibae on ${label}`,
+    morePdf: 'For more projects and details see my portfolio PDF file.',
+    openFull: 'Open full-size screenshot',
+    statusLabel: 'Payments:',
+  },
+  ko: {
+    label: '프로젝트',
+    title: '실제 운영 중인 작업들.',
+    copy: '웹, 앱스토어, 그리고 실제 병원 현장에서 사용되도록 출시한 제품들입니다.',
+    built: '구현 내용',
+    stack: '기술 스택',
+    getApp: '앱 다운로드',
+    scanHint: '휴대폰 카메라로 스캔하거나, 눌러서 스토어로 이동하세요.',
+    storeAria: (label, platform) => `${label}(${platform})에서 서울기지배 다운로드`,
+    qrAlt: (label) => `QR 코드: ${label}의 서울기지배`,
+    morePdf: '더 많은 프로젝트와 상세 내용은 포트폴리오 PDF를 참고해 주세요.',
+    openFull: '스크린샷 원본 크기로 보기',
+    statusLabel: '결제 현황:',
+  },
+}
+
+const seoulGijibae = {
   url: 'https://www.seoulgijibae.com/',
-  kicker: 'Live · Web + iOS + Android',
-  description:
-    'Medical tourism platform connecting international patients with verified Seoul clinics, beauty shops and travel services — in 7 languages, with real bookings and payments.',
-  highlights: [
-    'Patient app in 7 languages (incl. Arabic RTL), React + Capacitor, shipped to the App Store and Google Play, plus a Next.js SEO website with a 17,000-clinic directory.',
-    'Type-safe API with tRPC and Drizzle ORM on PostgreSQL, running on AWS Lambda via SST. GitHub Actions runs migrations, then deploys.',
-    'Eximbay payments end-to-end: reservation deposits, server-side verification and refunds. Prices are stored in KRW and shown in USD from live FX rates.',
-    'Trust & safety: AI (Claude API) detects phone numbers and messenger IDs shared in clinic and shop chats, masks them and alerts admins on Telegram. Added direct-deal sanctions for clinics and user blocking.',
-    'Community features: gender-separated stay-share and companion matching, 1:1 chats, plus AI moderation and auto-translation of posts and reviews.',
-    'Three role-based admin dashboards (platform, clinic, partner) for bookings, settlements, sanctions and live chat monitoring.',
-    'Test-first delivery: Vitest unit tests and Playwright end-to-end tests with a mocked tRPC layer.',
-  ],
   stack: [
     'React', 'TypeScript', 'Vite', 'Capacitor', 'Next.js', 'tRPC', 'Drizzle ORM', 'PostgreSQL',
     'AWS Lambda', 'SST', 'Claude API', 'Eximbay', 'OneSignal', 'GA4', 'Playwright', 'Vitest',
@@ -27,24 +48,179 @@ const featured = {
     { label: 'App Store', platform: 'iOS', url: 'https://apps.apple.com/app/id6786538222', qr: qrIos },
     { label: 'Google Play', platform: 'Android', url: 'https://play.google.com/store/apps/details?id=com.meflow.seoulapp', qr: qrAndroid },
   ],
+  en: {
+    name: 'Seoul Gijibae',
+    kicker: 'Live · Web + iOS + Android',
+    description:
+      'Medical tourism platform connecting international patients with verified Seoul clinics, beauty shops and travel services — in several languages, with real bookings and payments.',
+    highlights: [
+      'Patient app in several languages (incl. Arabic RTL), React + Capacitor, shipped to the App Store and Google Play, plus a Next.js SEO website with a 17,000-clinic directory.',
+      'Type-safe API with tRPC and Drizzle ORM on PostgreSQL, running on AWS Lambda via SST. GitHub Actions runs migrations, then deploys.',
+      'Eximbay payments end-to-end: reservation deposits, server-side verification and refunds. Prices are stored in KRW and shown in USD from live FX rates.',
+      'Trust & safety: AI (Claude API) detects phone numbers and messenger IDs shared in clinic and shop chats, masks them and alerts admins on Telegram. Added direct-deal sanctions for clinics and user blocking.',
+      'Community features: gender-separated stay-share and companion matching, 1:1 chats, plus AI moderation and auto-translation of posts and reviews.',
+      'Three role-based admin dashboards (platform, clinic, partner) for bookings, settlements, sanctions and live chat monitoring.',
+      'Test-first delivery: Vitest unit tests and Playwright end-to-end tests with a mocked tRPC layer.',
+    ],
+  },
+  ko: {
+    name: '서울기지배 (Seoul Gijibae)',
+    kicker: '운영 중 · 웹 + iOS + Android',
+    description:
+      '해외 환자를 검증된 서울의 병원, 뷰티숍, 여행 서비스와 연결하는 의료관광 플랫폼 — 여러 언어, 실제 예약과 결제.',
+    highlights: [
+      '여러 언어(아랍어 RTL 포함)를 지원하는 환자용 앱을 React + Capacitor로 개발해 App Store와 Google Play에 출시했고, 17,000개 병원 디렉터리를 갖춘 Next.js SEO 웹사이트도 구축했습니다.',
+      'PostgreSQL 위에 tRPC와 Drizzle ORM으로 타입 안전한 API를 만들고, SST로 AWS Lambda에서 운영합니다. GitHub Actions가 마이그레이션을 실행한 뒤 배포합니다.',
+      'Eximbay 결제를 엔드투엔드로 연동했습니다: 예약 보증금, 서버 측 검증, 환불. 가격은 원화로 저장하고 실시간 환율로 USD로 표시합니다.',
+      '신뢰·안전: AI(Claude API)가 병원·숍 채팅에서 공유된 전화번호와 메신저 ID를 감지해 마스킹하고 텔레그램으로 관리자에게 알립니다. 병원 직거래 제재와 사용자 차단 기능도 추가했습니다.',
+      '커뮤니티: 성별을 분리한 숙소 쉐어·동행 매칭, 1:1 채팅, AI 모더레이션과 게시글·리뷰 자동 번역.',
+      '예약, 정산, 제재, 실시간 채팅 모니터링을 위한 역할별 관리자 대시보드 3종(플랫폼, 병원, 파트너).',
+      '테스트 우선 개발: Vitest 단위 테스트와 mock tRPC 계층을 사용한 Playwright E2E 테스트.',
+    ],
+  },
+}
+
+const clinicPlatform = {
+  image: clinicBoard,
+  stack: [
+    'JavaScript', 'Cloudflare Workers', 'Cloudflare D1', 'Firebase', 'Firestore', 'Firebase Auth',
+    'Firebase Storage', 'PowerShell', 'WinForms', 'OpenAI API (RAG)', 'SQL Server (read-only)', 'HTML/CSS',
+  ],
+  en: {
+    name: 'Clinic Operations Platform',
+    kicker: 'In daily use · Orthopedic clinic · Real-time',
+    description:
+      'A real-time web platform that runs daily operations at a multi-floor orthopedic clinic. It is used by staff across reception, nursing, doctors and the 4th-floor therapy team.',
+    imageAlt:
+      'Patient-flow board: each treatment room is a column (x-ray, treatment rooms 1–3, holds) with a live waiting count, plus an alert for patients waiting over 10 minutes.',
+    caption: 'Live patient-flow board — every room is a column, every patient a card that moves between them.',
+    highlights: [
+      'Built a live patient-flow board. Every checked-in patient appears as a card that moves room to room. All PCs and tablets see it in real time.',
+      "Connected the board to the clinic's EMR (Bit) through Windows agents that read the database read-only. Patient cards, prescriptions and room routes are created automatically from EMR check-ins and orders, and an order deleted in the EMR is marked D/C on the board automatically.",
+      "Built a prescription-approval workflow. A nurse's order change is sent to the room's doctor as a screenshot from a desktop capture bar (PowerShell/WinForms). Once the doctor confirms, the order is saved in the EMR automatically, after a pixel-exact check that nothing changed.",
+      'Built a booking and statistics module for non-insured treatments (shockwave, cryo, manual therapy). It covers therapist schedules, first-visit detection, and monthly counts by code and therapist.',
+      'Built a digital consent flow with on-screen signatures, a document-request tablet kiosk, waiting-room TV screens with masked names, and consultation audio recording.',
+      'Built a RAG assistant for insurance billing rules on government (HIRA/MOHW) documents. It cites the source document and page for each answer. Tuning retrieval and adding a code index lifted accuracy on the test set to 11/11, with about 15-second answers.',
+      'Built self-updating desktop agents with sha256-verified one-line installers, so a new clinic PC is set up in minutes.',
+    ],
+  },
+  ko: {
+    name: '병원 운영 플랫폼 (반듯한 동선관리)',
+    kicker: '매일 사용 중 · 정형외과 · 실시간',
+    description:
+      '여러 층으로 운영되는 정형외과의 일상 업무를 돌리는 실시간 웹 플랫폼입니다. 접수, 간호, 의사, 4층 치료팀 직원들이 매일 사용합니다.',
+    imageAlt:
+      '환자 동선 보드: 진료실마다 하나의 열(x-ray실, 진료실 1–3, 보류)과 실시간 대기 인원, 10분 이상 대기 환자 알림이 표시된 화면.',
+    caption: '실시간 환자 동선 보드 — 진료실은 열, 환자는 진료실 사이를 이동하는 카드.',
+    highlights: [
+      '실시간 환자 동선 보드를 구축했습니다. 접수된 모든 환자가 카드로 표시되어 진료실에서 진료실로 이동하며, 모든 PC와 태블릿에 실시간으로 반영됩니다.',
+      'Windows 에이전트가 병원 EMR(비트) 데이터베이스를 읽기 전용으로 조회해 보드와 연동합니다. EMR 접수·오더로부터 환자 카드, 처방, 진료실 동선이 자동 생성되고, EMR에서 삭제된 오더는 보드에서 자동으로 D/C 처리됩니다.',
+      '처방 승인 워크플로를 구축했습니다. 간호사의 오더 변경이 데스크톱 캡처 바(PowerShell/WinForms)를 통해 스크린샷으로 해당 진료실 의사에게 전달되고, 의사가 확인하면 변경된 것이 없는지 픽셀 단위로 검증한 뒤 EMR에 자동 저장됩니다.',
+      '비급여 치료(체외충격파, 냉동치료, 도수치료) 예약·통계 모듈을 구축했습니다. 치료사 스케줄, 초진 판별, 코드별·치료사별 월간 집계를 지원합니다.',
+      '화면 서명 기반 전자 동의서, 서류 발급 태블릿 키오스크, 이름을 마스킹한 대기실 TV 화면, 상담 녹음 기능을 구축했습니다.',
+      '정부(심평원/보건복지부) 문서 기반 보험 청구 기준 RAG 어시스턴트를 구축했습니다. 모든 답변에 출처 문서와 페이지를 표시하며, 검색 튜닝과 코드 인덱스 추가로 테스트셋 정확도 11/11, 응답 시간 약 15초를 달성했습니다.',
+      'sha256으로 검증하는 원라인 설치 스크립트와 자동 업데이트 데스크톱 에이전트를 만들어, 새 병원 PC를 몇 분 만에 세팅할 수 있습니다.',
+    ],
+  },
+}
+
+const musafirMart = {
+  url: 'https://musofirmart.com/',
+  stack: [
+    'React', 'TypeScript', 'Vite', 'Capacitor', 'Zustand', 'Tailwind CSS', 'tRPC', 'Supabase',
+    'PostgreSQL', 'Supabase Edge Functions', 'Next.js', 'Toss Payments', 'Cloudflare', 'Vitest',
+    'Playwright', 'pgTAP',
+  ],
+  en: {
+    name: 'Musafir Mart',
+    kicker: 'Launching soon · Online halal mart · Web + Mobile',
+    description:
+      'Online store for Musafir Mart, a halal grocery in Chuncheon, Gangwon-do, that delivers halal products to foreign residents across Korea. The app is nearly finished.',
+    status:
+      'Toss Payments is integrated and working in test mode. Going live is waiting only on the merchant contract, which needs documents from the store.',
+    highlights: [
+      'Customer app in 4 languages (Uzbek, Russian, Korean, English): catalog, search, deals, cart, coupons, saved addresses, order tracking and push notifications.',
+      'Toss Payments checkout (card, Toss Pay, Kakao Pay, virtual account), complete in test mode and ready to switch to live keys.',
+      'Type-safe tRPC API running as a Supabase Edge Function, on Supabase PostgreSQL and Supabase Auth, with the schema managed through migrations.',
+      'Admin panel (Next.js) for products, categories, orders, payments, customers, coupons, banners, notifications and an audit log.',
+      'Deployed on Cloudflare. One React + Vite codebase serves the web and is packaged for iOS and Android with Capacitor.',
+      'Strict test-first workflow: Vitest for API routers and edge functions, pgTAP database tests and Playwright end-to-end tests.',
+    ],
+  },
+  ko: {
+    name: '무사피르 마트 (Musafir Mart)',
+    kicker: '출시 예정 · 할랄 온라인 마트 · 웹 + 모바일',
+    description:
+      '강원도 춘천의 할랄 식품점 무사피르 마트를 위한 온라인 마트로, 한국 전역의 외국인 주민에게 할랄 상품을 판매합니다. 개발이 거의 마무리되었습니다.',
+    status:
+      '토스페이먼츠 연동은 테스트 모드에서 완료되어 정상 동작합니다. 실서비스 전환은 마트 측 서류를 받아 가맹 계약을 체결하는 단계만 남았습니다.',
+    highlights: [
+      '4개 언어(우즈베크어, 러시아어, 한국어, 영어) 고객용 앱: 카탈로그, 검색, 특가, 장바구니, 쿠폰, 배송지 관리, 주문 조회, 푸시 알림.',
+      '토스페이먼츠 결제(카드, 토스페이, 카카오페이, 가상계좌)를 테스트 모드에서 완성했으며, 라이브 키로 바로 전환할 수 있습니다.',
+      'Supabase Edge Function 위에서 동작하는 타입 안전한 tRPC API, Supabase PostgreSQL과 Supabase Auth, 마이그레이션 기반 스키마 관리.',
+      '상품, 카테고리, 주문, 결제, 고객, 쿠폰, 배너, 알림, 감사 로그를 관리하는 관리자 패널(Next.js).',
+      'Cloudflare에 배포합니다. 하나의 React + Vite 코드베이스로 웹을 서비스하고, Capacitor로 iOS·Android 앱으로 패키징합니다.',
+      '엄격한 테스트 우선 개발: API 라우터·엣지 함수용 Vitest, pgTAP DB 테스트, Playwright E2E 테스트.',
+    ],
+  },
 }
 
 const projects = [
   {
-    name: 'RentGo',
-    url: 'http://rentgo.uz/',
-    description:
-      'Rental-focused web platform with a production-facing experience, built for users who need a fast and reliable property workflow.',
+    url: 'https://meflowmarketing.com/',
+    en: {
+      kicker: 'Marketing Website',
+      name: 'MeFlow Marketing',
+      description:
+        'Website for MEFLOW, a Seoul medical-tourism marketing agency registered with the Ministry of Health and Welfare — services, case results, an insights blog and consultation channels for Korean clinics seeking international patients.',
+    },
+    ko: {
+      kicker: '마케팅 웹사이트',
+      name: '미플로우 마케팅 (MeFlow)',
+      description:
+        '보건복지부 등록 외국인환자 유치업체인 서울의 의료관광 마케팅 에이전시 미플로우의 웹사이트 — 해외 환자 유치를 원하는 병원을 위한 서비스 소개, 성과 사례, 인사이트 블로그, 상담 채널.',
+    },
   },
   {
-    name: 'BookMed',
+    url: 'http://rentgo.uz/',
+    en: {
+      kicker: 'Live Website',
+      name: 'RentGo',
+      description:
+        'Rental-focused web platform with a production-facing experience, built for users who need a fast and reliable property workflow.',
+    },
+    ko: {
+      kicker: '운영 중인 웹사이트',
+      name: 'RentGo',
+      description:
+        '빠르고 안정적인 매물 관리 흐름이 필요한 사용자를 위해 만든, 실서비스 수준의 렌탈 웹 플랫폼.',
+    },
+  },
+  {
     url: 'http://bookmed.uz/',
-    description:
-      'Medical booking website designed to streamline patient interaction, appointment flows, and service discovery in a clean digital experience.',
+    en: {
+      kicker: 'Live Website',
+      name: 'BookMed',
+      description:
+        'Medical booking website designed to streamline patient interaction, appointment flows, and service discovery in a clean digital experience.',
+    },
+    ko: {
+      kicker: '운영 중인 웹사이트',
+      name: 'BookMed',
+      description:
+        '환자 응대, 예약 흐름, 진료 서비스 탐색을 깔끔한 디지털 경험으로 정리한 의료 예약 웹사이트.',
+    },
   },
 ]
 
 const hostname = (url) => new URL(url).hostname.replace(/^www\./, '')
+
+const cardMotion = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, ease: 'easeOut' },
+  viewport: { once: true, amount: 0.1 },
+}
 
 function SiteLink({ url }) {
   return (
@@ -61,17 +237,17 @@ function SiteLink({ url }) {
   )
 }
 
-function StoreQr({ label, platform, url, qr }) {
+function StoreQr({ label, platform, url, qr, c }) {
   return (
     <a
       href={url}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Download Seoul Gijibae on ${label} (${platform})`}
+      aria-label={c.storeAria(label, platform)}
       className="group flex flex-col items-center gap-3 rounded-[22px] border border-[var(--color-border)] p-3 transition-colors duration-300 hover:border-[var(--color-accent)]"
     >
       {/* 종이빛 바탕 + 잉크색 모듈 — 어두운 화면에서도 스캔이 잘 되도록 밝은 타일 */}
-      <img src={qr} alt={`QR code: Seoul Gijibae on ${label}`} width="132" height="132" className="h-[132px] w-[132px] rounded-[12px]" />
+      <img src={qr} alt={c.qrAlt(label)} width="132" height="132" className="h-[132px] w-[132px] rounded-[12px]" />
       <span className="text-center">
         <span className="mono-heading block text-[0.68rem] tracking-[0.2em] text-white/50 uppercase">{platform}</span>
         <span className="mt-1 block text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)]">{label}</span>
@@ -80,52 +256,64 @@ function StoreQr({ label, platform, url, qr }) {
   )
 }
 
-function FeaturedProject() {
+function Highlights({ title, items }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      viewport={{ once: true, amount: 0.15 }}
-      className="glass-panel rounded-[30px] p-7 md:col-span-2 md:p-10"
-    >
+    <>
+      <p className="mono-heading mt-8 text-[0.7rem] tracking-[0.24em] text-white/50 uppercase">{title}</p>
+      <ul className="mt-4 space-y-3 text-sm leading-7 text-white/64 md:text-[0.94rem]">
+        {items.map((item) => (
+          <li key={item} className="flex gap-3">
+            <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function StackChips({ title, stack }) {
+  return (
+    <>
+      <p className="mono-heading mt-8 text-[0.7rem] tracking-[0.24em] text-white/50 uppercase">{title}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {stack.map((s) => (
+          <span key={s} className="mono-heading rounded-full border border-white/10 px-3 py-1.5 text-[0.7rem] tracking-[0.1em] text-white/60 uppercase">
+            {s}
+          </span>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function SeoulGijibaeCard({ c }) {
+  const { t } = useLang()
+  const p = t(seoulGijibae)
+
+  return (
+    <motion.article {...cardMotion} className="glass-panel rounded-[30px] p-7 md:p-10">
       <div className="grid gap-10 lg:grid-cols-[1fr_auto]">
         <div className="min-w-0">
-          <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">{featured.kicker}</p>
-          <h3 className="display-heading mt-4 text-3xl text-white md:text-4xl">{featured.name}</h3>
-          <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 md:text-[0.98rem]">{featured.description}</p>
+          <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">{p.kicker}</p>
+          <h3 className="display-heading mt-4 text-3xl text-white md:text-4xl">{p.name}</h3>
+          <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 md:text-[0.98rem]">{p.description}</p>
 
-          <p className="mono-heading mt-8 text-[0.7rem] tracking-[0.24em] text-white/50 uppercase">What I built</p>
-          <ul className="mt-4 space-y-3 text-sm leading-7 text-white/64 md:text-[0.94rem]">
-            {featured.highlights.map((item) => (
-              <li key={item} className="flex gap-3">
-                <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mono-heading mt-8 text-[0.7rem] tracking-[0.24em] text-white/50 uppercase">Stack</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {featured.stack.map((s) => (
-              <span key={s} className="mono-heading rounded-full border border-white/10 px-3 py-1.5 text-[0.7rem] tracking-[0.1em] text-white/60 uppercase">
-                {s}
-              </span>
-            ))}
-          </div>
+          <Highlights title={c.built} items={p.highlights} />
+          <StackChips title={c.stack} stack={seoulGijibae.stack} />
 
           <div className="mt-8">
-            <SiteLink url={featured.url} />
+            <SiteLink url={seoulGijibae.url} />
           </div>
         </div>
 
         {/* 앱 다운로드 — 데스크톱에선 폰으로 스캔, 모바일에선 눌러서 스토어로 */}
         <aside className="lg:w-[312px]">
-          <p className="mono-heading text-[0.7rem] tracking-[0.24em] text-white/50 uppercase">Get the app</p>
-          <p className="mt-3 text-sm leading-6 text-white/56">Scan with your phone camera, or tap to open the store.</p>
+          <p className="mono-heading text-[0.7rem] tracking-[0.24em] text-white/50 uppercase">{c.getApp}</p>
+          <p className="mt-3 text-sm leading-6 text-white/56">{c.scanHint}</p>
           <div className="mt-5 grid grid-cols-2 gap-3">
-            {featured.stores.map((store) => (
-              <StoreQr key={store.label} {...store} />
+            {seoulGijibae.stores.map((store) => (
+              <StoreQr key={store.label} {...store} c={c} />
             ))}
           </div>
         </aside>
@@ -134,7 +322,75 @@ function FeaturedProject() {
   )
 }
 
+function ClinicPlatformCard({ c }) {
+  const { t } = useLang()
+  const p = t(clinicPlatform)
+
+  return (
+    <motion.article {...cardMotion} className="glass-panel rounded-[30px] p-7 md:p-10">
+      <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">{p.kicker}</p>
+      <h3 className="display-heading mt-4 text-3xl text-white md:text-4xl">{p.name}</h3>
+      <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 md:text-[0.98rem]">{p.description}</p>
+
+      {/* 실제 화면 캡처(브라우저 주소창 포함). 누르면 원본 크기로 열림 */}
+      <figure className="mt-8">
+        <a
+          href={clinicPlatform.image}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={c.openFull}
+          className="block overflow-hidden rounded-[18px] border border-[var(--color-border)] bg-[#0e1014] transition-colors duration-300 hover:border-[var(--color-accent)]"
+        >
+          <img
+            src={clinicPlatform.image}
+            alt={p.imageAlt}
+            width="1915"
+            height="912"
+            loading="lazy"
+            className="block h-auto w-full"
+          />
+        </a>
+        <figcaption className="mt-3 text-sm leading-6 text-white/56">{p.caption}</figcaption>
+      </figure>
+
+      <Highlights title={c.built} items={p.highlights} />
+      <StackChips title={c.stack} stack={clinicPlatform.stack} />
+    </motion.article>
+  )
+}
+
+function MusafirMartCard({ c }) {
+  const { t } = useLang()
+  const p = t(musafirMart)
+
+  return (
+    <motion.article {...cardMotion} className="glass-panel rounded-[30px] p-7 md:p-10">
+      <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">{p.kicker}</p>
+      <h3 className="display-heading mt-4 text-3xl text-white md:text-4xl">{p.name}</h3>
+      <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 md:text-[0.98rem]">{p.description}</p>
+
+      {/* 결제 진행 상태 — 테스트 완료 / 실계약 대기 */}
+      <div className="mt-6 flex max-w-3xl gap-3 rounded-[18px] border border-[rgba(214,69,112,0.3)] bg-[rgba(214,69,112,0.06)] px-5 py-4">
+        <span aria-hidden className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent)]" />
+        <p className="text-sm leading-7 text-white/72">
+          <span className="font-semibold text-[var(--color-text)]">{c.statusLabel}</span> {p.status}
+        </p>
+      </div>
+
+      <Highlights title={c.built} items={p.highlights} />
+      <StackChips title={c.stack} stack={musafirMart.stack} />
+
+      <div className="mt-8">
+        <SiteLink url={musafirMart.url} />
+      </div>
+    </motion.article>
+  )
+}
+
 export default function Projects() {
+  const { t } = useLang()
+  const c = t(ui)
+
   return (
     <motion.section
       id="projects"
@@ -142,51 +398,53 @@ export default function Projects() {
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.05 }}
     >
-      <p className="section-label">Projects</p>
+      <p className="section-label">{c.label}</p>
       <div className="mb-12 max-w-3xl">
-        <h2 className="section-title">Selected production work.</h2>
-        <p className="section-copy mt-6">
-          Products delivered and launched for real-world use — on the web and in the app stores.
-        </p>
+        <h2 className="section-title">{c.title}</h2>
+        <p className="section-copy mt-6">{c.copy}</p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <FeaturedProject />
+      <div className="grid gap-6">
+        <SeoulGijibaeCard c={c} />
+        <ClinicPlatformCard c={c} />
+        <MusafirMartCard c={c} />
 
-        {projects.map((project, index) => (
-          <motion.article
-            key={project.name}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.08, ease: 'easeOut' }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="glass-panel rounded-[30px] p-7 md:p-8"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">
-                  Live Website
-                </p>
-                <h3 className="display-heading mt-4 text-2xl text-white">{project.name}</h3>
-              </div>
-              <span className="h-px w-16 bg-[var(--color-accent)]" />
-            </div>
+        {/* 작은 카드 3장 — md 에선 첫 장을 넓게, lg 에선 3열 */}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, index) => {
+            const p = t(project)
+            return (
+              <motion.article
+                key={project.url}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.08, ease: 'easeOut' }}
+                viewport={{ once: true, amount: 0.3 }}
+                className={`glass-panel flex flex-col rounded-[30px] p-7 md:p-8 ${index === 0 ? 'md:col-span-2 lg:col-span-1' : ''}`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">
+                      {p.kicker}
+                    </p>
+                    <h3 className="display-heading mt-4 text-2xl text-white">{p.name}</h3>
+                  </div>
+                  <span className="mt-2 h-px w-16 shrink-0 bg-[var(--color-accent)]" />
+                </div>
 
-            <p className="mt-6 text-sm leading-7 text-white/64 md:text-[0.96rem]">
-              {project.description}
-            </p>
+                <p className="mt-6 flex-1 text-sm leading-7 text-white/64 md:text-[0.96rem]">{p.description}</p>
 
-            <div className="mt-8">
-              <SiteLink url={project.url} />
-            </div>
+                <div className="mt-8">
+                  <SiteLink url={project.url} />
+                </div>
+              </motion.article>
+            )
+          })}
+        </div>
 
-            <p className="mt-4 text-sm leading-7 text-white/48">
-              For more projects and details see my portfolio PDF file.
-            </p>
-          </motion.article>
-        ))}
+        <p className="text-sm leading-7 text-white/48">{c.morePdf}</p>
       </div>
     </motion.section>
   )

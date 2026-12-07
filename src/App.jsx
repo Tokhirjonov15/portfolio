@@ -10,13 +10,13 @@ import Projects from './components/Projects'
 import Skills from './components/Skills'
 
 const sections = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'hero', label: { en: 'Home', ko: '홈' } },
+  { id: 'about', label: { en: 'About', ko: '소개' } },
+  { id: 'skills', label: { en: 'Skills', ko: '기술' } },
+  { id: 'projects', label: { en: 'Projects', ko: '프로젝트' } },
+  { id: 'experience', label: { en: 'Experience', ko: '경력' } },
+  { id: 'education', label: { en: 'Education', ko: '학력' } },
+  { id: 'contact', label: { en: 'Contact', ko: '연락처' } },
 ]
 
 function SinglePagePortfolio() {

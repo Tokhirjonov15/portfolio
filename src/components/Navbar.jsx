@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { LANGS, useLang } from '../i18n'
 
 function getActiveSection(sectionIds) {
   const middle = window.innerHeight * 0.35
@@ -18,6 +19,7 @@ function getActiveSection(sectionIds) {
 
 export default function Navbar({ sections }) {
   const [activeSection, setActiveSection] = useState('hero')
+  const { lang, setLang, t } = useLang()
 
   useEffect(() => {
     const ids = sections.map((section) => section.id)
@@ -44,9 +46,10 @@ export default function Navbar({ sections }) {
           onClick={() => scrollToSection('hero')}
           className="mono-heading text-sm tracking-[0.36em] text-white/92 uppercase"
         >
-          Alex
+          Saidbek
         </button>
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="flex items-center gap-2">
+        <div className="hidden items-center gap-1 md:flex lg:gap-2">
           {sections.map((section) => {
             const active = activeSection === section.id
 
@@ -55,16 +58,44 @@ export default function Navbar({ sections }) {
                 key={section.id}
                 type="button"
                 onClick={() => scrollToSection(section.id)}
-                className={`rounded-full px-3 py-2 text-xs uppercase tracking-[0.28em] transition-colors duration-300 ${
+                className={`rounded-full px-2.5 py-2 text-xs uppercase tracking-[0.16em] transition-colors lg:px-3 lg:tracking-[0.28em] duration-300 ${
                   active
                     ? 'bg-white/6 text-[var(--color-accent)]'
                     : 'text-white/52 hover:text-white/92'
                 }`}
               >
-                {section.label}
+                {t(section.label)}
               </button>
             )
           })}
+        </div>
+
+        {/* 언어 전환 — 모바일에서도 항상 보이도록 섹션 링크와 분리 */}
+        <div
+          role="group"
+          aria-label="Language"
+          className="flex items-center rounded-full border border-white/10 p-0.5 md:ml-2"
+        >
+          {LANGS.map((option) => {
+            const active = lang === option.code
+            return (
+              <button
+                key={option.code}
+                type="button"
+                lang={option.code}
+                aria-pressed={active}
+                onClick={() => setLang(option.code)}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-300 ${
+                  active
+                    ? 'bg-[var(--color-accent)] text-[#13161b]'
+                    : 'text-white/60 hover:text-white'
+                }`}
+              >
+                {option.label}
+              </button>
+            )
+          })}
+        </div>
         </div>
       </nav>
     </header>

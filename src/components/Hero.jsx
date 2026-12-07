@@ -14,6 +14,7 @@ const content = {
       'I build products end to end — web, mobile apps on the App Store and Google Play — then run them in production. Currently operating a medical-tourism platform in Seoul: multiple languages, real payments, real patients.',
     cv: 'Download CV',
     cvFile: 'Alex-Tokhirjonov-Resume.pdf',
+    pdfFile: 'Alex-Tokhirjonov-Portfolio.pdf',
     pdf: 'Portfolio PDF',
     scroll: 'Scroll',
   },
@@ -25,6 +26,7 @@ const content = {
       '웹부터 App Store·Google Play에 출시한 모바일 앱까지 제품을 처음부터 끝까지 만들고, 운영 환경에서 직접 운영합니다. 현재 서울에서 다국어, 실제 결제, 실제 환자를 다루는 의료관광 플랫폼을 운영하고 있습니다.',
     cv: '이력서 다운로드',
     cvFile: 'Alex-Tokhirjonov-Resume-KO.pdf',
+    pdfFile: 'Alex-Tokhirjonov-Portfolio-KO.pdf',
     pdf: '포트폴리오 PDF',
     scroll: '스크롤',
   },
@@ -120,7 +122,7 @@ export default function Hero() {
                 {c.cv}
               </a>
               <a
-                href={`${import.meta.env.BASE_URL}Alex-Tokhirjonov-Portfolio.pdf`}
+                href={`${import.meta.env.BASE_URL}${c.pdfFile}`}
                 download
                 className="rounded-full border border-[var(--color-border)] px-6 py-3 text-sm font-semibold text-[var(--color-text)] transition hover:border-[var(--color-accent)]"
               >

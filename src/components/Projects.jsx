@@ -83,6 +83,94 @@ const seoulGijibae = {
   },
 }
 
+// 서울기지배 보안·아키텍처 — seoulgijibae-xavfsizlik 문서에서 공개해도 되는 내용만 추림
+// (미해결 항목, 숨은 테스트 로그인, 정확한 차단 임계값, 내부 파일 경로는 제외)
+const security = {
+  en: {
+    name: 'Security & Architecture',
+    kicker: 'Seoul Gijibae · Behind the app',
+    description:
+      'Serverless by design and defended at every layer — from the API gateway to the database and the payment flow.',
+    flow: ['App · Web · Admin', 'API Gateway', 'Lambda (tRPC)', 'SQS → Worker', 'Supabase PostgreSQL'],
+    groups: [
+      {
+        title: 'Serverless & traffic',
+        items: [
+          'API Gateway rate limiting and reserved Lambda concurrency keep cost and database connections bounded, even under attack.',
+          'Long AI imports run on an SQS queue with a 15-minute worker; failed jobs are recorded, not retried, so AI is never paid for twice.',
+          'Eight scheduled jobs run apart from user traffic; secrets live in SST Secrets, never in code.',
+        ],
+      },
+      {
+        title: 'Authentication & access',
+        items: [
+          'scrypt-hashed passwords, short-lived JWT access tokens with refresh tokens.',
+          'Brute-force protection per account and per IP that never reveals whether an account exists; PKCE for Google and LINE login.',
+          'Role-based API tiers and closed IDOR: the server trusts the token, never a client-sent user or clinic ID, and staff cannot raise their own role.',
+        ],
+      },
+      {
+        title: 'Data & privacy',
+        items: [
+          'Apps never touch the database directly; row-level security on tables and parameterized queries through Drizzle.',
+          'Account deletion anonymizes personal data in one transaction and erases health answers, keeping only records the law requires.',
+          'Clinic documents in private storage behind short-lived signed URLs; upload validation, HTML sanitizing and 18+ gating for community features.',
+        ],
+      },
+      {
+        title: 'Payment integrity',
+        items: [
+          'No card data stored — the server recalculates every amount (coupons, VAT, deposit) and rejects any mismatch.',
+          'Three-way verification: the Eximbay response, a server-to-server re-query, and amount and order matched to the booking.',
+          'Idempotent state changes stop double charges and double refunds; every attempt is logged and key events alert admins on Telegram.',
+        ],
+      },
+    ],
+    note: 'A security review after every major change.',
+  },
+  ko: {
+    name: '보안 & 아키텍처',
+    kicker: '서울기지배 · 앱의 뒤편',
+    description: '처음부터 서버리스로 설계하고, API 게이트웨이부터 데이터베이스와 결제 흐름까지 모든 계층을 방어합니다.',
+    flow: ['앱 · 웹 · 관리자', 'API Gateway', 'Lambda (tRPC)', 'SQS → 워커', 'Supabase PostgreSQL'],
+    groups: [
+      {
+        title: '서버리스 & 트래픽',
+        items: [
+          'API Gateway 속도 제한과 Lambda 예약 동시성으로, 공격 상황에서도 비용과 DB 연결 수가 무한히 늘지 않습니다.',
+          '오래 걸리는 AI 가져오기 작업은 SQS 큐와 15분 워커로 처리하고, 실패해도 재시도하지 않아 AI 비용이 두 번 나가지 않습니다.',
+          '8개 예약 작업을 사용자 트래픽과 분리해 실행하고, 비밀 키는 코드가 아닌 SST Secret에 보관합니다.',
+        ],
+      },
+      {
+        title: '인증 & 접근 제어',
+        items: [
+          'scrypt 해시 비밀번호, 짧은 수명의 JWT 액세스 토큰과 리프레시 토큰.',
+          '계정·IP 단위 무차별 대입 방어(계정 존재 여부 비노출), Google·LINE 로그인 PKCE 적용.',
+          '역할 기반 API 등급과 IDOR 차단 — 서버는 클라이언트가 보낸 사용자·병원 ID가 아닌 토큰만 신뢰하며, 직원은 스스로 권한을 올릴 수 없습니다.',
+        ],
+      },
+      {
+        title: '데이터 & 개인정보',
+        items: [
+          '앱은 DB에 직접 접근하지 않으며, 테이블 RLS와 Drizzle의 파라미터화된 쿼리를 사용합니다.',
+          '회원 탈퇴 시 하나의 트랜잭션으로 개인정보를 익명화하고 건강 관련 응답은 삭제하며, 법정 보관 기록만 남깁니다.',
+          '병원 서류는 비공개 스토리지와 짧은 수명의 서명 URL로만 제공하고, 업로드 검증, HTML 정제, 커뮤니티 기능 만 18세 이상 제한을 적용했습니다.',
+        ],
+      },
+      {
+        title: '결제 무결성',
+        items: [
+          '카드 정보는 저장하지 않으며, 서버가 쿠폰·VAT·보증금까지 모든 금액을 다시 계산해 불일치를 거부합니다.',
+          '3단계 검증: Eximbay 응답, 서버 간 재조회, 예약과 금액·주문번호 일치 확인.',
+          '멱등한 상태 전환으로 이중 결제·이중 환불을 막고, 모든 시도를 기록하며 주요 이벤트는 텔레그램으로 관리자에게 알립니다.',
+        ],
+      },
+    ],
+    note: '큰 변경 뒤에는 반드시 보안 리뷰를 진행합니다.',
+  },
+}
+
 const clinicPlatform = {
   image: clinicBoard,
   stack: [
@@ -390,6 +478,49 @@ function SeoulGijibaeCard({ c }) {
   )
 }
 
+function SecurityCard() {
+  const { t } = useLang()
+  const p = t(security)
+
+  return (
+    <motion.article {...cardMotion} className="glass-panel rounded-[30px] p-7 md:p-10">
+      <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">{p.kicker}</p>
+      <h3 className="display-heading mt-4 text-3xl text-white md:text-4xl">{p.name}</h3>
+      <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 md:text-[0.98rem]">{p.description}</p>
+
+      {/* 요청 흐름 — 클라이언트에서 DB 까지 */}
+      <ol className="mt-7 flex flex-wrap items-center gap-2">
+        {p.flow.map((step, index) => (
+          <li key={step} className="flex items-center gap-2">
+            <span className="mono-heading rounded-full border border-[var(--color-border)] bg-white/[0.03] px-3 py-1.5 text-[0.7rem] tracking-[0.08em] text-white/75">
+              {step}
+            </span>
+            {index < p.flow.length - 1 && <span aria-hidden className="text-[var(--color-accent)]">→</span>}
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
+        {p.groups.map((group) => (
+          <section key={group.title} className="rounded-[22px] border border-[var(--color-border)] bg-white/[0.02] p-5">
+            <h4 className="mono-heading text-[0.72rem] tracking-[0.2em] text-[var(--color-accent)] uppercase">{group.title}</h4>
+            <ul className="mt-3 space-y-2.5 text-sm leading-6 text-white/66">
+              {group.items.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <p className="mt-6 text-sm leading-6 text-white/56">{p.note}</p>
+    </motion.article>
+  )
+}
+
 function ClinicPlatformCard({ c }) {
   const { t } = useLang()
   const p = t(clinicPlatform)
@@ -546,6 +677,7 @@ export default function Projects() {
 
       <div className="grid gap-6">
         <SeoulGijibaeCard c={c} />
+        <SecurityCard />
         <ClinicPlatformCard c={c} />
         <MusafirMartCard c={c} />
         <SeoGeoCard c={c} />

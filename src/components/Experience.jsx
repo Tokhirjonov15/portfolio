@@ -4,8 +4,8 @@ import { useLang } from '../i18n'
 const experiencesEn = [
   {
     title: 'Full Stack & DevOps Engineer',
-    company: 'MeFlow Co., Ltd., Seoul, South Korea',
-    period: 'May 2026 – Present',
+    company: 'MeFlow Co., Ltd. (반듯한정형외과 서울대입구점), Seoul, South Korea',
+    period: 'May 2026 – Now (퇴사 예정)',
     bullets: [
       'Building Seoul Gijibae, a medical tourism platform serving international patients in several languages — web (Next.js), a mobile app (React + Capacitor) live on the App Store and Google Play, and three role-based admin dashboards.',
       'Integrated Eximbay international payments end-to-end: reservation deposit model, tiered refunds, server-side verification, and multilingual push notifications via OneSignal.',
@@ -43,8 +43,8 @@ const experiencesEn = [
 const experiencesKo = [
   {
     title: '풀스택 & DevOps 엔지니어',
-    company: '(주)미플로우, 대한민국 서울',
-    period: '2026년 5월 – 현재',
+    company: '(주)미플로우 (반듯한정형외과 서울대입구점), 대한민국 서울',
+    period: '2026년 5월 – 현재 (퇴사 예정)',
     bullets: [
       '여러 언어로 해외 환자에게 서비스하는 의료관광 플랫폼 서울기지배를 개발하고 있습니다 — 웹(Next.js), App Store와 Google Play에 출시된 모바일 앱(React + Capacitor), 역할별 관리자 대시보드 3종.',
       'Eximbay 해외 결제를 엔드투엔드로 연동했습니다: 예약 보증금 모델, 단계별 환불, 서버 측 검증, OneSignal 다국어 푸시 알림.',

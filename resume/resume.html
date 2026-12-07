@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Saidbek (Alex) Tokhirjonov — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@700&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* 이력서 원본 — `npm run resume` 이 이 파일을 A4 PDF(public/Alex-Tokhirjonov-Resume.pdf)로 렌더링한다. */
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1b2430;
+    --muted: #5a6472;
+    --accent: #c0335f;
+    --rule: #1b2430;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: 'Noto Sans', 'Noto Sans KR', sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .page { padding: 11mm 14mm 9mm; }
+
+  header { display: flex; justify-content: space-between; gap: 18px; }
+  h1 {
+    font-family: 'Gelasio', Georgia, serif;
+    font-size: 25pt;
+    line-height: 1.1;
+    margin: 0;
+  }
+  h1 .alias { color: var(--muted); font-weight: 700; }
+  .role {
+    margin: 7px 0 8px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 9.6pt;
+    letter-spacing: 0.24em;
+  }
+  .contact { color: var(--muted); margin: 0; line-height: 1.6; }
+  .photo {
+    width: 25mm; height: 25mm; border-radius: 50%;
+    object-fit: cover; object-position: center 18%; flex-shrink: 0;
+  }
+  .summary { margin: 8px 0 0; }
+
+  h2 {
+    margin: 10px 0 5px;
+    padding-bottom: 4px;
+    border-bottom: 1.4px solid var(--rule);
+    font-size: 8.4pt;
+    letter-spacing: 0.26em;
+    font-weight: 700;
+  }
+  .item { margin-top: 6px; }
+  .item:first-of-type { margin-top: 0; }
+  .item-head { display: flex; justify-content: space-between; gap: 12px; }
+  .item-head b { font-weight: 700; }
+  .item-head .org { color: var(--muted); }
+  .item-head .date { color: var(--muted); white-space: nowrap; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1px 0; }
+  li::marker { color: var(--accent); }
+  /* PDF 안에서도 클릭 가능한 링크 */
+  a { color: inherit; text-decoration: none; }
+  .name-link b { border-bottom: 1px solid var(--accent); }
+  .links { white-space: nowrap; color: var(--muted); }
+  .links a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .stackline { color: var(--muted); margin: 2px 0 0 15px; font-size: 8.6pt; }
+
+  table { border-collapse: collapse; width: 100%; }
+  td { vertical-align: top; padding: 1.5px 0; }
+  td.k { width: 30mm; font-weight: 700; font-size: 8.4pt; letter-spacing: 0.04em; padding-top: 2.5px; }
+
+  .footer { display: grid; gap: 1px; margin-top: 8px; color: var(--muted); }
+  .footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Saidbek <span class="alias">(Alex)</span> Tokhirjonov</h1>
+      <p class="role">MOBILE · FULL STACK &amp; DEVOPS ENGINEER</p>
+      <p class="contact">
+        010-2076-7640 · <a href="mailto:mntokhirjonov@gmail.com">mntokhirjonov@gmail.com</a> · Noryangjin-dong, Dongjak-gu, Seoul · E-7 visa (특정활동)<br />
+        <a href="https://tokhirjonov15.github.io/portfolio">tokhirjonov15.github.io/portfolio</a> · <a href="https://github.com/Tokhirjonov15">github.com/Tokhirjonov15</a>
+      </p>
+    </div>
+    <img class="photo" src="../uploads/profphoto.jpg" alt="" />
+  </header>
+
+  <p class="summary">
+    Mobile and full stack engineer, living in Korea for 7 years. I run a production medical-tourism platform in Seoul —
+    web, iOS/Android app and admin dashboards for international patients in several languages, with payments, push
+    and AWS serverless infrastructure — and built the real-time operations platform an orthopedic clinic runs on daily.
+    I own products end to end, from schema to App Store build, and work in Korean daily with clinics, payment
+    providers and regulators.
+  </p>
+
+  <h2>WORK EXPERIENCE</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span><b>Full Stack &amp; DevOps Engineer</b> <span class="org">— MeFlow Co., Ltd. (반듯한정형외과 서울대입구점), Seoul</span></span>
+      <span class="date">May 2026 – Now (퇴사 예정)</span>
+    </div>
+    <ul>
+      <li>Build and operate <b>Seoul Gijibae</b> (seoulgijibae.com), a multilingual medical-tourism platform: Next.js web,
+        a React + Capacitor app live on the App Store and Google Play, and three role-based admin dashboards.</li>
+      <li>Integrated <b>Eximbay international payments</b> end to end: reservation-deposit model, tiered refunds, server-side
+        verification and multilingual push notifications (OneSignal).</li>
+      <li>Run <b>AWS serverless</b> infrastructure (Lambda, API Gateway) deployed with SST; PostgreSQL on Supabase with Drizzle
+        ORM and tRPC; CI/CD via GitHub Actions and Vercel.</li>
+      <li>Own SEO and analytics (17,000-clinic directory with structured data and hreflang, GA4 across web and app) and
+        trust &amp; safety: AI (Claude API) detection and masking of contact details in chats, with Telegram alerts.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span><b>Full Stack &amp; DevOps Engineer</b> <span class="org">— Digital City IT Center, Andijan</span></span>
+      <span class="date">Sep 2025 – Feb 2026</span>
+    </div>
+    <ul>
+      <li>Built and deployed web apps with React, Node.js, NestJS and MongoDB (GraphQL/Apollo, REST in MVC) in a monorepo.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span><b>Backend &amp; Frontend Developer</b> <span class="org">— DataSite Technology, Tashkent</span></span>
+      <span class="date">Feb 2023 – Aug 2025</span>
+    </div>
+    <ul>
+      <li>GraphQL APIs and backend tuning with Express and Next.js, JWT/session auth, multilingual UIs; shipped a real-time
+        object-detection system (OpenCV, PyTorch) served through FastAPI.</li>
+    </ul>
+  </div>
+
+  <h2>SELECTED PROJECTS</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span><b>Clinic Operations Platform</b> <span class="org">— real-time web platform for a multi-floor orthopedic clinic</span></span>
+      <span class="date">In daily use</span>
+    </div>
+    <ul>
+      <li>Live patient-flow board synced across every PC and tablet. Windows agents read the clinic's EMR (Bit) database
+        read-only, creating patient cards, prescriptions and room routes automatically and marking deleted orders D/C.</li>
+      <li>Prescription approval: a PowerShell/WinForms capture bar sends the nurse's order change to the doctor; confirmed orders
+        are saved to the EMR after a pixel-exact check. Plus non-insured booking, e-consent and a kiosk.</li>
+      <li>RAG assistant on HIRA/MOHW billing rules citing source and page — 11/11 on the test set, ~15 s answers.
+        Self-updating agents with sha256-verified one-line installers.</li>
+    </ul>
+    <p class="stackline">Cloudflare Workers + D1 · Firebase · PowerShell · OpenAI API (RAG) · SQL Server (read-only)</p>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span><a class="name-link" href="https://www.seoulgijibae.com/"><b>Seoul Gijibae</b></a> <span class="org">— medical-tourism app for international patients</span></span>
+      <span class="links">
+        <a href="https://apps.apple.com/app/id6786538222">App Store</a> ·
+        <a href="https://play.google.com/store/apps/details?id=com.meflow.seoulapp">Google Play</a> ·
+        <a href="https://www.seoulgijibae.com/">Web</a>
+      </span>
+    </div>
+    <ul>
+      <li>Patient app (React + Capacitor) live on iOS and Android, plus a Next.js SEO website with a 17,000-clinic directory,
+        in several languages including Arabic RTL.</li>
+      <li>Bookings with Eximbay deposits and refunds, KRW prices shown in USD from live FX rates; community features
+        (stay-share, companion matching, 1:1 chat) with AI moderation and auto-translation.</li>
+    </ul>
+  </div>
+
+  <h2>TECHNICAL SKILLS</h2>
+  <table>
+    <tr><td class="k">MOBILE</td><td><b>React + Capacitor</b> (iOS / Android), App Store Connect, Google Play Console, OneSignal</td></tr>
+    <tr><td class="k">FRONTEND</td><td><b>React, Next.js, TypeScript</b>, Vite, Zustand, Redux, Tailwind CSS, Three.js, Framer Motion</td></tr>
+    <tr><td class="k">BACKEND</td><td><b>Node.js, NestJS, tRPC</b>, Express, GraphQL, <b>PostgreSQL</b> (Drizzle, Prisma), <b>Supabase</b>, MongoDB, FastAPI</td></tr>
+    <tr><td class="k">CLOUD / DEVOPS</td><td><b>AWS</b> (Lambda, API Gateway), <b>SST</b>, <b>Cloudflare</b> (Workers, D1), Vercel, Firebase, Docker, Nginx, GitHub Actions, Linux</td></tr>
+    <tr><td class="k">PRODUCT</td><td>Eximbay &amp; Toss Payments, OAuth (Google / Apple / LINE), i18n (RTL), GA4, Search Console</td></tr>
+    <tr><td class="k">AI / ML</td><td>Claude &amp; OpenAI APIs, RAG, PyTorch, OpenCV, Hugging Face, LLM fine-tuning (LoRA), Qdrant, YOLO</td></tr>
+  </table>
+
+  <h2>EDUCATION</h2>
+  <div class="item">
+    <div class="item-head">
+      <span><b>Kangwon National University</b> <span class="org">— B.S., AI Software &amp; Global Human Resources</span></span>
+      <span class="date">Mar 2021 – Aug 2025</span>
+    </div>
+    <ul><li>Bachelor's thesis: “Real-time Object Detection”.</li></ul>
+  </div>
+
+  <div class="footer">
+    <span><b>Languages</b> — Korean · English · Uzbek · Russian</span>
+    <span><b>Selected work</b> — seoulgijibae.com · musofirmart.com · meflowmarketing.com · bookmed.uz · rentgo.uz</span>
+  </div>
+</div>
+</body>
+</html>

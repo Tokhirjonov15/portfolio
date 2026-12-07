@@ -1,0 +1,77 @@
+/* 이력서 공통 스타일 — en.html / ko.html 이 함께 쓴다.
+   `npm run resume` 이 두 파일을 A4 PDF 로 렌더링한다 (resume/build.mjs). */
+@page { size: A4; margin: 0; }
+:root {
+  --ink: #1b2430;
+  --muted: #5a6472;
+  --accent: #c0335f;
+  --rule: #1b2430;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: 'Noto Sans', 'Noto Sans KR', sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.page { padding: 13mm 15mm 11mm; }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+h1 {
+  font-family: 'Gelasio', 'Noto Serif KR', Georgia, serif;
+  font-size: 26pt;
+  line-height: 1.1;
+  margin: 0;
+}
+h1 .alias { color: var(--muted); }
+.subname { margin: 4px 0 0; color: var(--muted); font-size: 10pt; }
+.role {
+  margin: 8px 0 9px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 9.8pt;
+  letter-spacing: 0.24em;
+}
+.contact { color: var(--muted); margin: 0; line-height: 1.65; }
+.photo {
+  width: 36mm; height: 44mm; border-radius: 6mm;
+  object-fit: cover; object-position: center 20%; flex-shrink: 0;
+}
+.summary { margin: 12px 0 0; }
+
+h2 {
+  margin: 15px 0 7px;
+  padding-bottom: 4px;
+  border-bottom: 1.4px solid var(--rule);
+  font-size: 8.8pt;
+  letter-spacing: 0.26em;
+  font-weight: 700;
+}
+.item { margin-top: 9px; }
+.item:first-of-type { margin-top: 0; }
+.item-head { display: flex; justify-content: space-between; gap: 12px; }
+.item-head b { font-weight: 700; }
+.item-head .org { color: var(--muted); }
+.item-head .date { color: var(--muted); white-space: nowrap; }
+ul { margin: 3px 0 0; padding-left: 15px; }
+li { margin: 2px 0; }
+li::marker { color: var(--accent); }
+
+/* PDF 안에서도 클릭 가능한 링크 */
+a { color: inherit; text-decoration: none; }
+.name-link b { border-bottom: 1px solid var(--accent); }
+.links { white-space: nowrap; color: var(--muted); }
+.links a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.stackline { color: var(--muted); margin: 3px 0 0 15px; font-size: 8.8pt; }
+
+table { border-collapse: collapse; width: 100%; }
+td { vertical-align: top; padding: 2px 0; }
+td.k { width: 31mm; font-weight: 700; font-size: 8.6pt; letter-spacing: 0.04em; padding-top: 3px; }
+
+.footer { display: grid; gap: 2px; margin-top: 14px; color: var(--muted); }
+.footer b { color: var(--ink); }
+
+/* 한국어판: 넓은 자간 대신 한글에 맞는 간격, 단어 단위 줄바꿈 */
+:lang(ko) body { word-break: keep-all; }
+:lang(ko) h2, :lang(ko) .role { letter-spacing: 0.12em; }

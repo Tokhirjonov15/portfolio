@@ -7,6 +7,7 @@ const content = {
     label: 'Contact',
     title: 'Available for full-time opportunities',
     cv: 'Download CV (PDF)',
+    cvFile: 'Alex-Tokhirjonov-Resume.pdf',
     pdf: 'Portfolio (PDF)',
     visa: 'E-7 특정활동 Visa · Noryangjin-dong, Dongjak-gu, Seoul',
     github: 'My Github Account',
@@ -16,6 +17,7 @@ const content = {
     label: '연락처',
     title: '정규직 채용 기회를 찾고 있습니다',
     cv: '이력서 다운로드 (PDF)',
+    cvFile: 'Alex-Tokhirjonov-Resume-KO.pdf',
     pdf: '포트폴리오 (PDF)',
     visa: 'E-7 특정활동 비자 · 서울 동작구 노량진동',
     github: 'GitHub 계정',
@@ -57,7 +59,7 @@ export default function Contact() {
       <h2 className="section-title">{c.title}</h2>
       <p className="mt-5 flex flex-wrap justify-center gap-4">
         <a
-          href={`${import.meta.env.BASE_URL}Alex-Tokhirjonov-Resume.pdf`}
+          href={`${import.meta.env.BASE_URL}${c.cvFile}`}
           download
           className="text-sm text-[var(--color-accent)] underline underline-offset-4"
         >

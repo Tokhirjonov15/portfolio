@@ -27,9 +27,17 @@ const skillGroups = [
     skills: [
       'AWS Lambda', 'API Gateway', 'SST', 'Vercel', 'Cloudflare Workers + D1', 'Firebase (Firestore, Auth, Storage)', 'Google Cloud', 'Capacitor',
       'App Store Connect / TestFlight', 'Google Play Console',
-      'Eximbay Payments', 'OneSignal Push', 'Google Analytics 4',
-      'Google Search Console', 'i18n (multi-language, RTL)', 'OAuth (Google/Apple/LINE)',
+      'Eximbay Payments', 'Toss Payments', 'OneSignal Push',
+      'i18n (multi-language, RTL)', 'OAuth (Google/Apple/LINE)',
       'Telegram Bot API', 'Google Apps Script', 'WordPress (Polylang)',
+    ],
+  },
+  {
+    title: { en: 'SEO, GEO & Analytics', ko: 'SEO, GEO & 분석' },
+    skills: [
+      'SEO', 'GEO (Generative Engine Optimization)', 'Technical SEO', 'Structured data (JSON-LD)',
+      'hreflang', 'Sitemaps & canonical URLs', 'Google Search Console', 'Google Analytics 4',
+      'Firebase Analytics', 'Event tracking plans',
     ],
   },
   {

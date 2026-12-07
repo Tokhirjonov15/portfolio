@@ -3,6 +3,9 @@ import { useLang } from '../i18n'
 import qrIos from '../assets/qr/seoulgijibae-ios.svg'
 import qrAndroid from '../assets/qr/seoulgijibae-android.svg'
 import clinicBoard from '../assets/projects/clinic-flow-board.png'
+import meflowSeoGeo from '../assets/projects/meflow-seo-geo.png'
+import ga4Overview from '../assets/projects/ga4-overview.png'
+import ga4Reports from '../assets/projects/ga4-reports.png'
 
 // 대표 프로젝트는 넓은 카드 — Seoul Gijibae(앱 QR 포함)와 병원 운영 플랫폼(스크린샷 포함).
 // QR 은 스토어 주소로 미리 만든 정적 SVG (src/assets/qr) — 외부 QR 서비스·런타임 라이브러리 없음.
@@ -165,22 +168,87 @@ const musafirMart = {
   },
 }
 
-const projects = [
-  {
-    url: 'https://meflowmarketing.com/',
-    en: {
-      kicker: 'Marketing Website',
-      name: 'MeFlow Marketing',
-      description:
-        'Website for MEFLOW, a Seoul medical-tourism marketing agency registered with the Ministry of Health and Welfare — services, case results, an insights blog and consultation channels for Korean clinics seeking international patients.',
-    },
-    ko: {
-      kicker: '마케팅 웹사이트',
-      name: '미플로우 마케팅 (MeFlow)',
-      description:
-        '보건복지부 등록 외국인환자 유치업체인 서울의 의료관광 마케팅 에이전시 미플로우의 웹사이트 — 해외 환자 유치를 원하는 병원을 위한 서비스 소개, 성과 사례, 인사이트 블로그, 상담 채널.',
-    },
+// SEO & GEO 사례 — 구글에서 "미플로우" 검색 시 사이트링크 + AI 개요가 사이트를 출처로 인용
+const meflowSeo = {
+  url: 'https://meflowmarketing.com/',
+  image: meflowSeoGeo,
+  stack: ['SEO', 'GEO', 'Technical SEO', 'Structured data', 'hreflang', 'Google Search Console', 'GA4'],
+  en: {
+    name: 'MeFlow Marketing',
+    kicker: 'SEO & GEO · Marketing website',
+    description:
+      'Website for MEFLOW, a Seoul medical-tourism marketing agency registered with the Ministry of Health and Welfare. Built to rank in Google and to be quoted by AI answer engines.',
+    imageAlt:
+      'Google search for 미플로우: service sitelinks from meflowmarketing.com and an AI Overview that describes MEFLOW and cites the site.',
+    caption: 'Google search for "미플로우" — service sitelinks, and an AI Overview that cites the site as its source.',
+    highlights: [
+      'SEO: searching "미플로우" on Google shows the site with sitelinks for each service page.',
+      "GEO: Google's AI Overview describes MEFLOW in the site's own words and links to it as the source.",
+      'Service pages, titles and descriptions written so both search engines and LLMs can quote them directly.',
+      'Same practice on Seoul Gijibae: a 17,000-clinic directory with structured data, hreflang and canonical pagination.',
+    ],
   },
+  ko: {
+    name: '미플로우 마케팅 (MeFlow)',
+    kicker: 'SEO & GEO · 마케팅 웹사이트',
+    description:
+      '보건복지부 등록 외국인환자 유치업체인 서울의 의료관광 마케팅 에이전시 미플로우의 웹사이트입니다. 구글 검색 상위 노출과 AI 답변 엔진 인용을 목표로 만들었습니다.',
+    imageAlt:
+      '구글에서 미플로우 검색: meflowmarketing.com 서비스 사이트링크와, 미플로우를 설명하며 사이트를 출처로 인용한 AI 개요.',
+    caption: '구글 "미플로우" 검색 — 서비스별 사이트링크, 그리고 사이트를 출처로 인용한 AI 개요.',
+    highlights: [
+      'SEO: 구글에서 "미플로우"를 검색하면 서비스 페이지별 사이트링크와 함께 노출됩니다.',
+      'GEO: 구글 AI 개요가 사이트의 문장 그대로 미플로우를 소개하고, 사이트를 출처로 연결합니다.',
+      '검색 엔진과 LLM이 그대로 인용할 수 있도록 서비스 페이지, 제목, 설명을 구성했습니다.',
+      '서울기지배에도 같은 방식 적용: 구조화 데이터, hreflang, canonical 페이지네이션을 갖춘 17,000개 병원 디렉터리.',
+    ],
+  },
+}
+
+// 애널리틱스 사례 — Firebase 에 연결된 GA4 속성(서울기지배 웹 + 앱)
+const analytics = {
+  images: [
+    { src: ga4Overview, width: 1462, height: 935 },
+    { src: ga4Reports, width: 1509, height: 942 },
+  ],
+  stack: ['Google Analytics 4', 'Firebase Analytics', 'Event tracking', 'Key events', 'Google Search Console'],
+  en: {
+    name: 'Product Analytics',
+    kicker: 'Analytics · GA4 + Firebase · Seoul Gijibae',
+    description:
+      'A GA4 property linked to Firebase that measures Seoul Gijibae on the web and in the iOS and Android app — from the first visit to a paid booking.',
+    imageAlts: [
+      'GA4 home: 73 key events, 13K active users, 65K events and 13K sessions over the last 30 days.',
+      'GA4 reports: active users by country, sessions by channel including Organic Search and AI Assistant, and views by page.',
+    ],
+    captions: ['30-day overview — key events, active users, events and sessions.', 'Users by country, sessions by channel, views by page.'],
+    highlights: [
+      'One GA4 property, linked to Firebase, collects events from the web app and the native iOS/Android app.',
+      'A 34-event tracking plan covering search, clinic views and the booking and deposit steps; 73 key events in the last 30 days (+40%).',
+      'About 13K active users, 13K sessions and 65K events in 30 days, broken down by country, channel and page.',
+      'Channel reports separate Organic Search, Referral and AI Assistant traffic — AI-assistant sessions up 667%.',
+    ],
+  },
+  ko: {
+    name: '프로덕트 애널리틱스',
+    kicker: '애널리틱스 · GA4 + Firebase · 서울기지배',
+    description:
+      'Firebase와 연결된 GA4 속성으로 서울기지배의 웹과 iOS·Android 앱을 측정합니다 — 첫 방문부터 결제된 예약까지.',
+    imageAlts: [
+      'GA4 홈: 최근 30일 주요 이벤트 73, 활성 사용자 1.3만, 이벤트 6.5만, 세션 1.3만.',
+      'GA4 보고서: 국가별 활성 사용자, 자연 검색·AI 어시스턴트를 포함한 채널별 세션, 페이지별 조회수.',
+    ],
+    captions: ['30일 개요 — 주요 이벤트, 활성 사용자, 이벤트, 세션.', '국가별 사용자, 채널별 세션, 페이지별 조회수.'],
+    highlights: [
+      'Firebase와 연결된 하나의 GA4 속성이 웹과 네이티브 iOS·Android 앱의 이벤트를 함께 수집합니다.',
+      '검색, 병원 조회, 예약·보증금 단계를 담은 34개 이벤트 추적 계획 — 최근 30일 주요 이벤트 73건(+40%).',
+      '30일 동안 활성 사용자 약 1.3만, 세션 1.3만, 이벤트 6.5만을 국가·채널·페이지별로 분석합니다.',
+      '채널 보고서에서 자연 검색, 추천, AI 어시스턴트 유입을 구분 — AI 어시스턴트 세션 667% 증가.',
+    ],
+  },
+}
+
+const projects = [
   {
     url: 'http://rentgo.uz/',
     en: {
@@ -359,6 +427,76 @@ function ClinicPlatformCard({ c }) {
   )
 }
 
+function SeoGeoCard({ c }) {
+  const { t } = useLang()
+  const p = t(meflowSeo)
+
+  return (
+    <motion.article {...cardMotion} className="glass-panel rounded-[30px] p-7 md:p-10">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
+        <div className="min-w-0">
+          <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">{p.kicker}</p>
+          <h3 className="display-heading mt-4 text-3xl text-white md:text-4xl">{p.name}</h3>
+          <p className="mt-5 text-sm leading-7 text-white/70 md:text-[0.98rem]">{p.description}</p>
+          <Highlights title={c.built} items={p.highlights} />
+          <StackChips title={c.stack} stack={meflowSeo.stack} />
+          <div className="mt-8">
+            <SiteLink url={meflowSeo.url} />
+          </div>
+        </div>
+
+        {/* 실제 구글 검색 결과 캡처 — 누르면 원본 크기 */}
+        <figure className="min-w-0">
+          <a
+            href={meflowSeo.image}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={c.openFull}
+            className="block overflow-hidden rounded-[18px] border border-[var(--color-border)] transition-colors duration-300 hover:border-[var(--color-accent)]"
+          >
+            <img src={meflowSeo.image} alt={p.imageAlt} width="880" height="719" loading="lazy" className="block h-auto w-full" />
+          </a>
+          <figcaption className="mt-3 text-sm leading-6 text-white/56">{p.caption}</figcaption>
+        </figure>
+      </div>
+    </motion.article>
+  )
+}
+
+function AnalyticsCard({ c }) {
+  const { t } = useLang()
+  const p = t(analytics)
+
+  return (
+    <motion.article {...cardMotion} className="glass-panel rounded-[30px] p-7 md:p-10">
+      <p className="mono-heading text-xs tracking-[0.28em] text-[var(--color-accent)] uppercase">{p.kicker}</p>
+      <h3 className="display-heading mt-4 text-3xl text-white md:text-4xl">{p.name}</h3>
+      <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 md:text-[0.98rem]">{p.description}</p>
+
+      {/* GA4 화면 캡처 두 장 — 누르면 원본 크기 */}
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        {analytics.images.map((image, index) => (
+          <figure key={image.src} className="min-w-0">
+            <a
+              href={image.src}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={c.openFull}
+              className="block overflow-hidden rounded-[18px] border border-[var(--color-border)] transition-colors duration-300 hover:border-[var(--color-accent)]"
+            >
+              <img src={image.src} alt={p.imageAlts[index]} width={image.width} height={image.height} loading="lazy" className="block h-auto w-full" />
+            </a>
+            <figcaption className="mt-3 text-sm leading-6 text-white/56">{p.captions[index]}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <Highlights title={c.built} items={p.highlights} />
+      <StackChips title={c.stack} stack={analytics.stack} />
+    </motion.article>
+  )
+}
+
 function MusafirMartCard({ c }) {
   const { t } = useLang()
   const p = t(musafirMart)
@@ -410,9 +548,11 @@ export default function Projects() {
         <SeoulGijibaeCard c={c} />
         <ClinicPlatformCard c={c} />
         <MusafirMartCard c={c} />
+        <SeoGeoCard c={c} />
+        <AnalyticsCard c={c} />
 
-        {/* 작은 카드 3장 — md 에선 첫 장을 넓게, lg 에선 3열 */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* 작은 카드 2장 */}
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => {
             const p = t(project)
             return (
@@ -422,7 +562,7 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.08, ease: 'easeOut' }}
                 viewport={{ once: true, amount: 0.3 }}
-                className={`glass-panel flex flex-col rounded-[30px] p-7 md:p-8 ${index === 0 ? 'md:col-span-2 lg:col-span-1' : ''}`}
+                className="glass-panel flex flex-col rounded-[30px] p-7 md:p-8"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>

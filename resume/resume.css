@@ -15,7 +15,7 @@ body {
   line-height: 1.5;
   color: var(--ink);
 }
-.page { padding: 13mm 15mm 11mm; }
+.page { padding: 10mm 15mm 7mm; }
 
 header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 h1 {
@@ -41,7 +41,7 @@ h1 .alias { color: var(--muted); }
 .summary { margin: 12px 0 0; }
 
 h2 {
-  margin: 15px 0 7px;
+  margin: 13px 0 6px;
   padding-bottom: 4px;
   border-bottom: 1.4px solid var(--rule);
   font-size: 8.8pt;
@@ -69,7 +69,7 @@ table { border-collapse: collapse; width: 100%; }
 td { vertical-align: top; padding: 2px 0; }
 td.k { width: 31mm; font-weight: 700; font-size: 8.6pt; letter-spacing: 0.04em; padding-top: 3px; }
 
-.footer { display: grid; gap: 2px; margin-top: 14px; color: var(--muted); }
+.footer { display: grid; gap: 2px; margin-top: 10px; color: var(--muted); }
 .footer b { color: var(--ink); }
 
 /* 한국어판: 넓은 자간 대신 한글에 맞는 간격, 단어 단위 줄바꿈 */

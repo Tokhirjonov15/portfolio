@@ -133,7 +133,7 @@ const musafirMart = {
   ],
   en: {
     name: 'Musafir Mart',
-    kicker: 'Launching soon · Online halal mart · Web + Mobile',
+    kicker: 'Personal project · Launching soon · Halal online mart',
     description:
       'Online store for Musafir Mart, a halal grocery in Chuncheon, Gangwon-do, that delivers halal products to foreign residents across Korea. The app is nearly finished.',
     status:
@@ -149,7 +149,7 @@ const musafirMart = {
   },
   ko: {
     name: '무사피르 마트 (Musafir Mart)',
-    kicker: '출시 예정 · 할랄 온라인 마트 · 웹 + 모바일',
+    kicker: '개인 프로젝트 · 출시 예정 · 할랄 온라인 마트',
     description:
       '강원도 춘천의 할랄 식품점 무사피르 마트를 위한 온라인 마트로, 한국 전역의 외국인 주민에게 할랄 상품을 판매합니다. 개발이 거의 마무리되었습니다.',
     status:
@@ -184,13 +184,13 @@ const projects = [
   {
     url: 'http://rentgo.uz/',
     en: {
-      kicker: 'Live Website',
+      kicker: 'Personal project · Live website',
       name: 'RentGo',
       description:
         'Rental-focused web platform with a production-facing experience, built for users who need a fast and reliable property workflow.',
     },
     ko: {
-      kicker: '운영 중인 웹사이트',
+      kicker: '개인 프로젝트 · 운영 중인 웹사이트',
       name: 'RentGo',
       description:
         '빠르고 안정적인 매물 관리 흐름이 필요한 사용자를 위해 만든, 실서비스 수준의 렌탈 웹 플랫폼.',
@@ -199,13 +199,13 @@ const projects = [
   {
     url: 'http://bookmed.uz/',
     en: {
-      kicker: 'Live Website',
+      kicker: 'Personal project · Live website',
       name: 'BookMed',
       description:
         'Medical booking website designed to streamline patient interaction, appointment flows, and service discovery in a clean digital experience.',
     },
     ko: {
-      kicker: '운영 중인 웹사이트',
+      kicker: '개인 프로젝트 · 운영 중인 웹사이트',
       name: 'BookMed',
       description:
         '환자 응대, 예약 흐름, 진료 서비스 탐색을 깔끔한 디지털 경험으로 정리한 의료 예약 웹사이트.',
